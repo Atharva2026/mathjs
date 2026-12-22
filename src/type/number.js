@@ -27,14 +27,14 @@ function getNonDecimalNumberParts (input) {
  * @returns {number} the number
  */
 function makeNumberFromNonDecimalParts (parts) {
-  const n = parseInt(parts.integerPart, parts.radix)
+  const n = Number.parseInt(parts.integerPart, parts.radix)
   let f = 0
   for (let i = 0; i < parts.fractionalPart.length; i++) {
-    const digitValue = parseInt(parts.fractionalPart[i], parts.radix)
+    const digitValue = Number.parseInt(parts.fractionalPart[i], parts.radix)
     f += digitValue / Math.pow(parts.radix, i + 1)
   }
   const result = n + f
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     throw new SyntaxError('String "' + parts.input + '" is not a valid number')
   }
   return result
@@ -76,7 +76,7 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
     },
 
     string: function (x) {
-      if (x === 'NaN') return NaN
+      if (x === 'NaN') return Number.NaN
       const nonDecimalNumberParts = getNonDecimalNumberParts(x)
       if (nonDecimalNumberParts) {
         return makeNumberFromNonDecimalParts(nonDecimalNumberParts)
@@ -90,7 +90,7 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
         x = wordSizeSuffixMatch[1]
       }
       let num = Number(x)
-      if (isNaN(num)) {
+      if (Number.isNaN(num)) {
         throw new SyntaxError('String "' + x + '" is not a valid number')
       }
       if (wordSizeSuffixMatch) {
@@ -143,7 +143,7 @@ export const createNumber = /* #__PURE__ */ factory(name, dependencies, ({ typed
   //
   // into a number 2.3
   number.fromJSON = function (json) {
-    return parseFloat(json.value)
+    return Number.parseFloat(json.value)
   }
 
   return number
